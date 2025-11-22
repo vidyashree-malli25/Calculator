@@ -1,0 +1,210 @@
+/* calculator_style.css — glass + neon polished UI */
+
+/* Color variables */
+:root{
+  --bg: linear-gradient(180deg, #eaf4ff 0%, #f3f6fb 100%);
+  --card-bg: rgba(255,255,255,0.55);
+  --glass-edge: rgba(255,255,255,0.55);
+  --muted: #6b7280;
+  --primary: #2b6cf6;
+  --accent: #0b57b3;
+  --danger: #ef4444;
+  --shadow: rgba(11,25,49,0.08);
+  --radius: 18px;
+  --glass-blur: 10px;
+  --gap: 12px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  background: var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:#07103a;
+}
+
+/* Card: glassmorphism */
+.calc{
+  width:380px;
+  max-width:96vw;
+  border-radius:var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.25));
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 18px 50px var(--shadow);
+  overflow:hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* hover lift */
+.calc:hover { transform: translateY(-4px); box-shadow: 0 28px 70px rgba(11,25,49,0.12); }
+
+/* Display */
+.display{
+  padding:18px 16px;
+  text-align:right;
+  position:relative;
+}
+.expr{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  min-height:18px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.res{
+  font-size:28px;
+  font-weight:600;
+  margin-top:6px;
+  min-height:40px; /* stable layout */
+  transition: all .18s cubic-bezier(.2,.9,.2,1);
+}
+.res.result-final{
+  font-size:38px;
+  font-weight:800;
+  color:var(--primary);
+  text-shadow: 0 6px 18px rgba(43,108,246,0.14);
+  transform: translateY(-3px);
+}
+
+/* Theme button (small top-left) */
+.theme-btn{
+  position:absolute;
+  left:10px;
+  top:8px;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  font-size:16px;
+  padding:6px;
+  border-radius:8px;
+  color:inherit;
+}
+
+/* Sci row (optional) */
+.sci{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  justify-content:center;
+  border-top:1px solid rgba(255,255,255,0.06);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.sbtn{
+  padding:8px 10px;
+  border-radius:10px;
+  border:0;
+  background: linear-gradient(180deg,#f7fbff,#eef6ff);
+  font-weight:700;
+  cursor:pointer;
+  box-shadow: 0 10px 18px rgba(11,25,49,0.04);
+  transition: transform .06s ease, box-shadow .12s ease;
+}
+.sbtn:active{ transform: translateY(2px); box-shadow:none; }
+.sbtn.active{ background: linear-gradient(180deg,var(--primary),var(--accent)); color:#fff; box-shadow: 0 10px 28px rgba(11,25,49,0.10); }
+
+/* Keys */
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:var(--gap);
+  padding:14px;
+}
+button{
+  position:relative; /* ripple uses absolute child */
+  padding:14px;
+  font-size:18px;
+  border:0;
+  border-radius:12px;
+  cursor:pointer;
+  background: linear-gradient(180deg,#f6f9ff,#eef6ff);
+  box-shadow: 0 12px 26px rgba(11,25,49,0.06);
+  transition: transform .06s ease, box-shadow .12s ease;
+  user-select:none;
+  overflow:hidden;
+}
+button:active{ transform: translateY(3px); box-shadow:none; }
+
+/* neon glow on primary / equal */
+.key.op{
+  background: linear-gradient(180deg,#fff,#eef6ff); color:var(--primary); font-weight:800;
+}
+.key.equal{
+  grid-column: span 2;
+  background: linear-gradient(180deg,var(--primary),var(--accent));
+  color:#fff;
+  font-weight:900;
+  box-shadow: 0 10px 30px rgba(43,108,246,0.18), inset 0 -6px 18px rgba(3,18,57,0.12);
+}
+.key.equal:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 48px rgba(43,108,246,0.22), inset 0 -6px 22px rgba(3,18,57,0.14);
+}
+
+/* clear and zero layout */
+.clear{
+  background: linear-gradient(180deg,#fff8f8,#fff1f2);
+  color:var(--danger);
+  font-weight:800;
+}
+.zero{ grid-column: span 2; }
+
+/* focus ring */
+button:focus{ outline:none; box-shadow: 0 0 0 8px rgba(43,108,246,0.08); }
+
+/* ripple effect element */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255,255,255,0.6);
+  pointer-events: none;
+}
+
+/* small screens */
+@media (max-width:420px){
+  .calc{ width:100%; border-radius:12px; }
+  .res{ font-size:26px; }
+  .res.result-final{ font-size:32px; }
+}
+
+/* -------------------- Dark Theme (document.documentElement.classList.add('dark')) ---------------------- */
+:root.dark {
+  --bg: linear-gradient(180deg,#05060a 0%, #071026 100%);
+  --card-bg: rgba(20,24,30,0.5);
+  --muted: #9aa4b2;
+  --primary: #60a5fa;
+  --accent: #3b82f6;
+  --danger: #fb7185;
+  color: #e6eefc;
+}
+/* adapt backgrounds in dark */
+:root.dark body { background: linear-gradient(180deg,#04050a,#071026); }
+:root.dark .calc { background: linear-gradient(180deg, rgba(20,24,30,0.6), rgba(10,14,20,0.45)); border:1px solid rgba(255,255,255,0.02); }
+:root.dark .sbtn, :root.dark button { background: linear-gradient(180deg,#0f1724,#0b1220); color:var(--muted); box-shadow: 0 10px 20px rgba(0,0,0,0.6); }
+:root.dark .key.equal { background: linear-gradient(180deg,var(--accent),var(--primary)); color:#fff; box-shadow: 0 18px 48px rgba(59,130,246,0.14); }
+
+/* --- Make non-final result visible in dark mode --- */
+:root.dark .res {
+  color: rgba(230, 238, 252, 0.9); /* readable pale text */
+  opacity: 0.95;                    /* slightly muted compared to final */
+}
+
+/* final result keeps the bright neon treatment */
+:root.dark .res.result-final {
+  color: var(--primary);            /* already defined (neon blue) */
+  text-shadow: 0 6px 18px rgba(96,165,250,0.16);
+}

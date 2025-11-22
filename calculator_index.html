@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="calculator_style.css" />
+</head>
+<body>
+  <div class="calc">
+    <div class="display">
+      <button id="themeToggle" class="theme-btn">🌙</button>
+
+      <div class="expr" id="expr">&nbsp;</div>
+      <div class="res" id="res">0</div>
+    </div>
+    <!-- scientific controls (insert above the .keys grid) -->
+<div class="sci" id="sci">
+  <button class="sbtn" data-sci="pi">π</button>
+  <button class="sbtn" data-sci="e">e</button>
+  <button class="sbtn" data-sci="pow">xʸ</button>
+  <button class="sbtn" data-sci="sqrt">√</button>
+
+  <button class="sbtn" data-sci="sin">sin</button>
+  <button class="sbtn" data-sci="cos">cos</button>
+  <button class="sbtn" data-sci="tan">tan</button>
+  <button class="sbtn" data-sci="inv">1/x</button>
+
+  <button class="sbtn" data-sci="ln">ln</button>
+  <button class="sbtn" data-sci="log10">log</button>
+  <button class="sbtn" data-sci="fact">n!</button>
+  <button class="sbtn" id="degRad">DEG</button>
+</div>
+
+    <div class="keys" id="keys">
+      <button class="clear" data-action="clear">C</button>
+      <button data-action="back">⌫</button>
+      <button data-action="%">%</button>
+      <button class="op" data-action="/">÷</button>
+
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button class="op" data-action="*">×</button>
+
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button class="op" data-action="-">−</button>
+
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button class="op" data-action="+">+</button>
+
+      <button class="zero" data-value="0">0</button>
+      <button data-value=".">.</button>
+      <button class="equal" data-action="=">=</button>
+    </div>
+  </div>
+
+  <script src="calculator_script.js"></script>
+</body>
+</html>
